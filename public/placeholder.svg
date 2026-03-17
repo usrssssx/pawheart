@@ -1,0 +1,10 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" fill="#F5F1E8"/>
+  <circle cx="340" cy="280" r="180" fill="#D9C7A2"/>
+  <circle cx="820" cy="360" r="220" fill="#9CC7D1"/>
+  <path d="M260 570C330 480 430 430 560 430C690 430 790 480 860 570" stroke="#1C1B19" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="430" cy="340" r="26" fill="#1C1B19"/>
+  <circle cx="690" cy="340" r="26" fill="#1C1B19"/>
+  <path d="M520 380C540 420 560 440 600 440C640 440 660 420 680 380" stroke="#1C1B19" stroke-width="20" stroke-linecap="round"/>
+  <text x="70" y="110" fill="#1C1B19" font-family="Georgia" font-size="48">PawHeart</text>
+</svg>

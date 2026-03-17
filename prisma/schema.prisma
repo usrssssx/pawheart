@@ -1,0 +1,125 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String                 @id @default(cuid())
+  email        String                 @unique
+  name         String
+  passwordHash String
+  role         String                 @default("USER")
+  createdAt    DateTime               @default(now())
+  sessions     Session[]
+  donations    Donation[]
+  applications AdoptionApplication[]
+  notifications Notification[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Shelter {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  address     String
+  city        String
+  phone       String
+  email       String
+  lat         Float
+  lng         Float
+  dogs        Dog[]
+  createdAt   DateTime @default(now())
+}
+
+model Dog {
+  id           String      @id @default(cuid())
+  name         String
+  ageMonths    Int
+  size         String
+  temperament  String
+  gender       String
+  story        String
+  medical      String
+  status       String      @default("AVAILABLE")
+  mainImageUrl String?
+  shelterId    String
+  shelter      Shelter     @relation(fields: [shelterId], references: [id])
+  media        Media[]
+  donations    Donation[]
+  applications AdoptionApplication[]
+  createdAt    DateTime @default(now())
+}
+
+model Media {
+  id         String    @id @default(cuid())
+  dogId      String
+  dog        Dog       @relation(fields: [dogId], references: [id])
+  type       String
+  url        String
+  previewUrl String
+  createdAt  DateTime  @default(now())
+}
+
+model Donation {
+  id           String           @id @default(cuid())
+  userId       String
+  user         User             @relation(fields: [userId], references: [id])
+  dogId        String
+  dog          Dog              @relation(fields: [dogId], references: [id])
+  amount       Int
+  currency     String           @default("RUB")
+  isRecurring  Boolean          @default(false)
+  interval     String?
+  status       String           @default("ACTIVE")
+  nextChargeAt DateTime?
+  createdAt    DateTime         @default(now())
+  transactions Transaction[]
+}
+
+model Transaction {
+  id         String            @id @default(cuid())
+  donationId String
+  donation   Donation          @relation(fields: [donationId], references: [id])
+  amount     Int
+  currency   String
+  status     String
+  provider   String
+  providerRef String
+  createdAt  DateTime @default(now())
+}
+
+model AdoptionApplication {
+  id        String            @id @default(cuid())
+  userId    String
+  user      User              @relation(fields: [userId], references: [id])
+  dogId     String
+  dog       Dog               @relation(fields: [dogId], references: [id])
+  status    String            @default("PENDING")
+  message   String
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+}
+
+model Notification {
+  id        String              @id @default(cuid())
+  userId    String?
+  user      User?               @relation(fields: [userId], references: [id])
+  type      String
+  subject   String
+  body      String
+  status    String
+  sentAt    DateTime?
+  createdAt DateTime            @default(now())
+}
